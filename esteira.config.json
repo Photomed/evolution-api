@@ -1,0 +1,71 @@
+{
+  "engine": "mind1-esteira",
+  "engineVersion": "2.1.0",
+  "bootstrap": false,
+  "remote": "origin",
+  "baseBranch": "main",
+  "branchPrefix": "esteira/",
+  "worktreeRoot": "../_worktrees",
+  "worktreePrefix": "",
+  "backupRoot": "../_backups",
+  "artifactsDir": ".esteira",
+  "install": [
+    "npm",
+    "ci",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "verify": [
+    [
+      "node",
+      "--test",
+      "scripts/esteira-v21.test.mjs"
+    ],
+    [
+      "npm",
+      "run",
+      "lint:check"
+    ],
+    [
+      "env",
+      "DATABASE_PROVIDER=postgresql",
+      "npm",
+      "run",
+      "db:generate"
+    ],
+    [
+      "npm",
+      "run",
+      "build"
+    ]
+  ],
+  "generatedDirectories": [
+    "node_modules",
+    "dist"
+  ],
+  "noReleasePaths": [
+    "AGENTS.md",
+    ".gitignore",
+    "esteira.config.json",
+    "scripts/esteira.mjs",
+    "scripts/esteira-v21.mjs",
+    "scripts/esteira-v21.test.mjs",
+    "scripts/esteira-ci.mjs",
+    "scripts/esteira-ci-manual.mjs",
+    "scripts/esteira-ci-job.sh",
+    "scripts/esteira-publicacao.mjs",
+    "scripts/prepare-worktree.sh",
+    "scripts/ship.sh",
+    "scripts/publish.sh"
+  ],
+  "deploy": null,
+  "riskPaths": [
+    ".github/workflows/",
+    "supabase/migrations/",
+    "supabase/config.toml",
+    "vercel.json"
+  ],
+  "backendPaths": [
+    "supabase/functions/"
+  ]
+}
