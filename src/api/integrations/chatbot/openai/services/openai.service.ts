@@ -840,7 +840,7 @@ export class OpenaiService {
     const formData = new FormData();
 
     formData.append('file', audio, 'audio.ogg');
-    formData.append('model', 'whisper-1');
+    formData.append('model', 'gpt-transcribe');
     formData.append('language', lang);
 
     const response = await axios.post('https://api.openai.com/v1/audio/transcriptions', formData, {
